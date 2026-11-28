@@ -1,0 +1,47 @@
+schema_version: 1
+package:
+  name: bitwuzla
+  version: "0.11.0"
+source:
+  - url: https://codeload.github.com/bitwuzla/bitwuzla/tar.gz/refs/tags/0.11.0
+    sha256: 97d916f5d5fbc79a39ad3d3f95b4871de0fb20d001045289a414826873821d41
+  - url: https://codeload.github.com/arminbiere/cadical/tar.gz/refs/tags/rel-3.0.1
+    sha256: 0a8ea563b5a25f5aa064634814edab45cc0e45111ea0f5d412a565f806fd7e11
+    target_directory: subprojects/cadical-rel-3.0.1
+  - url: https://codeload.github.com/martin-cs/symfpu/tar.gz/40bdec00e99f8ea1b96c3dac0a05eed11c541639
+    sha256: ba17877fbf0c851e113fddaab225152f1c0b2044429396b56b2f113832e36ce5
+    target_directory: subprojects/symfpu
+build:
+  number: 0
+  skip: not (linux and x86_64)
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - git
+    - meson
+    - ninja
+    - pkgconf
+  host:
+    - gmp
+    - mpfr
+tests:
+  - script:
+      - bitwuzla --version
+      - |
+        printf '(set-logic QF_BV)\n(assert false)\n(check-sat)\n' > smoke.smt2
+        bitwuzla smoke.smt2 > result.txt
+        grep -Fx unsat result.txt
+about:
+  homepage: https://bitwuzla.github.io/
+  repository: https://github.com/bitwuzla/bitwuzla
+  license: MIT
+  license_file:
+    - COPYING
+    - subprojects/cadical-rel-3.0.1/LICENSE
+    - subprojects/symfpu/LICENSE
+  summary: SMT solver for bit-vectors, floating-point arithmetic, and arrays
+extra:
+  recipe-maintainers:
+    - duyhieubui
