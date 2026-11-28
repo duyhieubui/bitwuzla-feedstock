@@ -1,0 +1,19 @@
+--- a/src/main/options.cpp
++++ b/src/main/options.cpp
+@@ -411,6 +411,16 @@
+       print_version();
+       std::exit(EXIT_SUCCESS);
+     }
++    else if (arg == "--smt2")
++    {
++      // Older Yosys versions pass these flags to the solver.
++      opts.language = "smt2";
++      lang_forced = true;
++    }
++    else if (arg == "-i")
++    {
++      // Incremental SMT-LIB commands are already supported by the parser.
++    }
+     else if (arg == "-p" || arg == "--print-formula")
+     {
+       opts.print = true;
