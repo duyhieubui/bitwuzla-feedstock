@@ -30,11 +30,12 @@ os.environ["PKG_CONFIG_LIBDIR"] = str(library / "lib" / "pkgconfig")
 # pkgconf can omit conda's include path from --cflags as a system path;
 # the separate MinGW build environment does not search that path by default.
 native = Path("conda-native.ini")
+headers = Path("gmp-headers").resolve().as_posix().replace("'", "\\'")
 include_arg = (library / "include").as_posix().replace("'", "\\'")
 link_arg = (library / "lib").as_posix().replace("'", "\\'")
 native.write_text(
     "[built-in options]\n"
-    f"c_args = ['-I{include_arg}']\ncpp_args = ['-I{include_arg}']\n"
+    f"c_args = ['-I{include_arg}']\ncpp_args = ['-I{include_arg}', '-I{headers}']\n"
     f"c_link_args = ['-L{link_arg}']\ncpp_link_args = ['-L{link_arg}']\n",
     encoding="utf-8",
 )
