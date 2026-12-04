@@ -1,0 +1,10 @@
+channel_sources:
+- conda-forge
+channel_targets:
+- duyhieu conda-forge
+gmp:
+- '6'
+mpfr:
+- '4'
+target_platform:
+- win-64

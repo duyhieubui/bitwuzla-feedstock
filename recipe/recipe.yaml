@@ -14,13 +14,18 @@ source:
     sha256: ba17877fbf0c851e113fddaab225152f1c0b2044429396b56b2f113832e36ce5
     target_directory: subprojects/symfpu
 build:
-  number: 1
-  skip: not (linux and x86_64)
+  number: 2
+  skip: not (x86_64 and (linux or win))
 requirements:
   build:
-    - ${{ compiler('c') }}
-    - ${{ compiler('cxx') }}
-    - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - gcc_win-64 15.*
+        - gxx_win-64 15.*
+      else:
+        - ${{ compiler('c') }}
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
     - git
     - meson
     - ninja
@@ -28,13 +33,22 @@ requirements:
   host:
     - gmp
     - mpfr
+  run:
+    - if: win
+      then:
+        - libgcc >=15
+        - libstdcxx >=15
+        - libwinpthread
 tests:
   - script:
       - bitwuzla --version
-      - |
-        printf '(set-logic QF_BV)\n(assert false)\n(check-sat)\n' > smoke.smt2
-        bitwuzla --smt2 -i < smoke.smt2 > result.txt
-        grep -Fx unsat result.txt
+      - bitwuzla --smt2 -i < smoke.smt2 > result.txt
+      - if: win
+        then: findstr /x unsat result.txt
+        else: grep -Fx unsat result.txt
+    files:
+      recipe:
+        - smoke.smt2
 about:
   homepage: https://bitwuzla.github.io/
   repository: https://github.com/bitwuzla/bitwuzla
