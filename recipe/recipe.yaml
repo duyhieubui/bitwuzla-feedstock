@@ -14,7 +14,7 @@ source:
     sha256: ba17877fbf0c851e113fddaab225152f1c0b2044429396b56b2f113832e36ce5
     target_directory: subprojects/symfpu
 build:
-  number: 2
+  number: 3
   skip: not (x86_64 and (linux or win))
 requirements:
   build:
